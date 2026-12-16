@@ -2,9 +2,9 @@
 
 A Telegram bot that answers a restaurant owner's money questions straight from the books. Ask by typing or with a voice note and you get the answer back in the chat, with a PDF or Word copy one tap away. Every rupee in the reply is computed from the data sheet, and the reply says which rows it came from.
 
-- **Telegram bot:** `https://t.me/<your-bot>` *(fill in after deploying)*
-- **Web chat (same brain, no Telegram needed):** `https://<your-app>.onrender.com`
-- **Demo video:** *(link)*
+- **Telegram bot:** `https://t.me/NammaOotaAccountantBot`
+- **Web chat (same brain, no Telegram needed):** `https://ai-accountant-rdwy.onrender.com`
+- **Demo video:** *(add your Loom / unlisted YouTube / Google Drive link here)*
 
 ```
 You:  How much did Zomato pay us in October, and does it match our sales?
