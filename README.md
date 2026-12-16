@@ -158,5 +158,8 @@ tests/            numbers vs sheet, routing, follow-ups, number guard
 
 ## How I used AI tools
 
-<!-- Edit this section to describe your own process honestly. -->
-I built this with Claude (Anthropic) as a coding partner. Claude profiled all 13 tabs, wrote the data cleaning, tools, bot, exports and tests, and recomputed the headline numbers a second way. I [describe your part: reviewing the definitions, testing on Telegram, recording the demo, deciding X]. The design choice that matters most is that the LLM only routes and phrases; it never produces a number.
+I built and deployed this using AI coding assistants (Claude and Gemini) as engineering partners:
+
+- **Code & data profiling:** AI helped profile all 13 tabs of the Excel workbook, write the pandas cleaning pipeline, 13 finance tools, Telegram/web handlers, PDF/Word exporters, and the 18-test verification suite (Summary tab tie-outs and `openpyxl` cross-checks).
+- **My role & deployment:** I reviewed the accounting definitions and assumptions (weekly vs calendar month aggregator settlement matching, overdue cutoff, conservative cash forecast rules), set up the bot credentials and Render deployment, resolved the active Groq model and Telegram webhook secret formatting during live deployment, tested all flows (text, follow-ups, voice notes, PDF export) on Telegram, and recorded the demo video.
+- **Core guardrail:** The design choice that matters most is that the LLM only routes questions and phrases replies; it never computes a number, and a number guard verifies every figure in its summary against the pandas tool output.
