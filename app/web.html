@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Accountant · Namma Oota Kitchens</title>
+<style>
+  :root { --ink:#1f2328; --muted:#5b6470; --line:#e3e6ea; --bg:#f6f4f0; --card:#fff; --accent:#b4432f; --me:#1f2328; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg);
+         display:flex; flex-direction:column; height:100vh; }
+  header { padding:14px 18px; border-bottom:1px solid var(--line); background:var(--card); display:flex; align-items:center; gap:12px; }
+  header .dot { width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:700; }
+  header h1 { font-size:15px; margin:0; } header p { margin:0; font-size:12px; color:var(--muted); }
+  header a { margin-left:auto; font-size:13px; color:var(--accent); text-decoration:none; font-weight:600; }
+  main { flex:1; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:12px; max-width:860px; width:100%; margin:0 auto; }
+  .msg { max-width:92%; padding:10px 14px; border-radius:14px; white-space:pre-wrap; word-wrap:break-word; }
+  .me { align-self:flex-end; background:var(--me); color:#fff; border-bottom-right-radius:4px; }
+  .bot { align-self:flex-start; background:var(--card); border:1px solid var(--line); border-bottom-left-radius:4px; }
+  .bot pre { background:#f3f4f6; padding:8px 10px; border-radius:8px; overflow-x:auto; font:12.5px/1.4 ui-monospace, Menlo, Consolas, monospace; white-space:pre; margin:6px 0; }
+  .actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 11px; font-size:13px; cursor:pointer; color:var(--ink); text-decoration:none; }
+  .chip:hover { border-color:var(--accent); color:var(--accent); }
+  footer { background:var(--card); border-top:1px solid var(--line); padding:12px; }
+  form { display:flex; gap:8px; max-width:860px; margin:0 auto; }
+  input { flex:1; padding:11px 14px; border:1px solid var(--line); border-radius:12px; font:inherit; }
+  button { border:0; border-radius:12px; padding:0 16px; font:inherit; font-weight:600; cursor:pointer; background:var(--accent); color:#fff; }
+  button.mic { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  button.mic.rec { background:#fdecea; border-color:var(--accent); color:var(--accent); }
+  .typing { color:var(--muted); font-style:italic; }
+</style>
+</head>
+<body>
+<header>
+  <div class="dot">₹</div>
+  <div><h1>AI Accountant</h1><p>Namma Oota Kitchens · 8 outlets · Sep-Nov 2026</p></div>
+  <a id="tg" href="#" target="_blank" rel="noopener">Open in Telegram →</a>
+</header>
+<main id="log"></main>
+<footer>
+  <form id="f">
+    <button type="button" class="mic" id="mic" title="Ask with your voice">🎙️</button>
+    <input id="q" autocomplete="off" placeholder="Ask about sales, payouts, vendors, cash…">
+    <button>Ask</button>
+  </form>
+</footer>
+<script>
+const bot = "{{BOT}}";
+const tg = document.getElementById("tg");
+if (bot) tg.href = "https://t.me/" + bot; else tg.style.display = "none";
+let sid; try { sid = localStorage.getItem("sid"); } catch (e) {}
+if (!sid) { sid = Math.random().toString(36).slice(2); try { localStorage.setItem("sid", sid); } catch (e) {} }
+const log = document.getElementById("log"), q = document.getElementById("q");
+const starters = ["How much did Zomato pay us in October, and does it match our sales?",
+  "Which vendors haven't we paid, and how much do we owe them?", "Which outlet did best last month?",
+  "Compare Zomato payouts to sales for each outlet in October. Which gap is biggest?",
+  "Which vendors are overdue, and what happens to cash if we pay them all this week?"];
+
+function add(html, cls, chips, files) {
+  const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html;
+  if (chips || files) {
+    const a = document.createElement("div"); a.className = "actions";
+    (files ? ["pdf", "docx"] : []).forEach(f => { const l = document.createElement("a"); l.className = "chip";
+      l.textContent = f === "pdf" ? "📄 PDF" : "📝 Word"; l.href = `/api/export/${sid}/${f}`; a.appendChild(l); });
+    (chips || []).forEach(c => { const b = document.createElement("span"); b.className = "chip"; b.textContent = c;
+      b.onclick = () => ask(c); a.appendChild(b); });
+    d.appendChild(a);
+  }
+  log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+async function ask(text) {
+  add(esc(text), "me");
+  const t = add("Working it out from the books…", "bot typing");
+  const fd = new FormData(); fd.append("q", text); fd.append("sid", sid);
+  try {
+    const r = await (await fetch("/api/ask", {method: "POST", body: fd})).json();
+    t.remove(); add(r.html, "bot", r.followups, r.has_answer);
+    if (r.export) location.href = `/api/export/${sid}/${r.export}`;
+  } catch (e) { t.remove(); add("Couldn't reach the server. Try again.", "bot"); }
+}
+document.getElementById("f").onsubmit = e => { e.preventDefault(); const v = q.value.trim(); if (v) { q.value = ""; ask(v); } };
+add("Hi! Ask me anything about the restaurants' money: sales, Swiggy/Zomato payouts, vendors, cash. Try one of these:", "bot", starters);
+
+// voice
+let rec, chunks = [];
+const mic = document.getElementById("mic");
+mic.onclick = async () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    rec = new MediaRecorder(stream); chunks = [];
+    rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = async () => {
+      mic.classList.remove("rec"); stream.getTracks().forEach(t => t.stop());
+      const t = add("Listening to your voice note…", "bot typing");
+      const fd = new FormData(); fd.append("sid", sid); fd.append("audio", new Blob(chunks, {type: "audio/webm"}), "voice.webm");
+      const res = await fetch("/api/voice", {method: "POST", body: fd}); const r = await res.json(); t.remove();
+      if (r.error) { add(r.error, "bot"); return; }
+      add("🎙️ " + esc(r.q), "me"); add(r.html, "bot", null, r.has_answer);
+    };
+    rec.start(); mic.classList.add("rec");
+  } catch (e) { add("Microphone not available here. Please type your question.", "bot"); }
+};
+</script>
+</body>
+</html>

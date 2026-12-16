@@ -1,0 +1,19 @@
+Namma Oota Kitchens Pvt Ltd - finance data pack (DUMMY DATA)
+"Period: 1 Sep 2026 to 30 Nov 2026. 8 outlets in Bengaluru + a central kitchen (CK) and staff canteen. All names, IDs and numbers are made up for an assignment."
+"Amounts are in INR. This is raw data as exported from POS, aggregator portals, the bank and the accounts team, so expect it to be untidy."
+
+Sheet
+"Outlets - outlet master: codes, Swiggy and Zomato restaurant IDs, UPI and card merchant IDs (MIDs), managers."
+"Daily sales - POS export, one row per outlet, channel and day (catering rows only on event days). Gross sales, discounts, loyalty points redeemed, net sales, GST, and how it was paid. For Swiggy and Zomato rows, the aggregator collects the money and charges commission, GST on commission and penalties."
+"Catering invoices - catering orders billed to corporate and event clients, with amounts received so far."
+"Aggregator payouts - weekly settlement statements from Swiggy and Zomato (by restaurant ID), the payout expected and what actually arrived in the bank."
+"Vendors - vendor master: 100 vendors, 50 active. GSTIN, credit days, bank."
+"Purchase invoices - about 150 purchase bills for outlets, the central kitchen and the staff canteen, with what has been paid."
+"Vendor payables - outstanding by vendor and how overdue it is, as of 30 Nov 2026 (calculated from Purchase invoices)."
+Petty cash - small cash purchases made by outlet cashiers from the cash counter before depositing.
+Cash-UPI variance - days where the cashier's closing count or the UPI report did not match the POS (e.g. UPI payment billed as cash).
+Bank accounts - company bank account details.
+"Bank statement - current account statement, 1 Sep to 30 Nov 2026: UPI and card settlements (next day), cash deposits, aggregator and catering receipts, vendor payments, rent, salaries, power bills, GST."
+"Summary - monthly net sales by outlet and channel, purchases by location and open balances, calculated from the sheets above."
+
+"Heads-up: names are not always spelled the same way across sheets, some fields are blank, one date column mixes formats, and bank narrations are cut short. The numbers underneath do tie out."
