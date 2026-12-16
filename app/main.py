@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import secrets
 import threading
 
@@ -26,7 +27,7 @@ from .exporter import to_docx, to_pdf
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("app")
 app = FastAPI(title="AI Accountant")
-SECRET = os.getenv("TELEGRAM_WEBHOOK_SECRET") or secrets.token_hex(16)
+SECRET = re.sub(r"[^A-Za-z0-9_-]", "", os.getenv("TELEGRAM_WEBHOOK_SECRET") or "") or secrets.token_hex(16)
 CHECKS: list = []
 
 
