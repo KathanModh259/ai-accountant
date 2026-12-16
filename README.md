@@ -4,7 +4,7 @@ A Telegram bot that answers a restaurant owner's money questions straight from t
 
 - **Telegram bot:** `https://t.me/NammaOotaAccountantBot`
 - **Web chat (same brain, no Telegram needed):** `https://ai-accountant-rdwy.onrender.com`
-- **Demo video:** *(add your Loom / unlisted YouTube / Google Drive link here)*
+- **Demo video:** `https://drive.google.com/file/d/16K0fG-yCCrMNBHZeBNHVe9qds6_54s0I/view?usp=sharing`
 
 ```
 You:  How much did Zomato pay us in October, and does it match our sales?
